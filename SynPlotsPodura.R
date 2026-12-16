@@ -1016,3 +1016,438 @@ for(i in 1:14){
 	}
 }
 dev.off()
+
+############## G x G
+dat_pod1_pod2<-fread("out_syn_TpodE240154H2_TpodE240151H1.psl",header=FALSE)
+dfdat<-as.data.frame(dat_pod1_pod2)
+
+## target = pod1
+## query = pod2
+
+## verify/identify large scaffolds (all should be) 
+xx<-table(dfdat[,14])
+pod1Ch<-names(xx)[xx>500]
+xx<-table(dfdat[,10])
+pod2Ch<-names(xx)[xx>500]
+keep<-(dfdat[,14] %in% pod1Ch) & (dfdat[,10] %in% pod2Ch)
+subDfdat<-dfdat[keep,]## 14 chroms each
+
+tab<-tapply(X=subDfdat[,1],INDEX=list(qg=subDfdat[,10],tg=subDfdat[,14]),sum)
+tpod_2<-as.numeric(gsub(x=unlist(strsplit(x=rownames(tab),split="_"))[seq(2,28,2)],pattern="Chr",replacement=""))
+tpod_1<-as.numeric(gsub(x=unlist(strsplit(x=colnames(tab),split="_"))[seq(2,28,2)],pattern="Chr",replacement=""))
+## sizes approximated below
+
+## normalize  
+ntab<-tab
+ntab[is.na(ntab)]<-0
+for(i in 1:14){
+	ntab[,i]<-ntab[,i]/sum(ntab[,i]) ## relative to podura1
+}
+
+pdf("SynTpod_TpodE240154H2_TpodE240151H1.pdf",width=6,height=6)
+par(mar=c(5,5,1,1))
+image(ntab,axes=FALSE,xlab="T. podura (E240151H1)",ylab="T. podura (E240154H2)",cex.lab=1.4)
+axis(2,at=seq(0,14,length.out=14)/14,tpod_1,las=2)
+axis(1,at=seq(0,14,length.out=14)/14,tpod_2,las=2)
+box()
+dev.off()
+
+## colinearity plots for all homologous chromsomes
+## simplified for podura focus
+## chrom number, gs,gsr1, gsh1, gush1, tpod1, tpod2
+chtab<-matrix(c(1,8483,12,13,22,13,7,
+        2,14640,6,5,23,9,13,
+        3,42935,2,3,16,2,10,
+        4,42912,1,1,64,5,3,
+        5,18722,7,12,5,7,14,
+        6,9928,8,4,11,8,6,
+        7,10660,10,10,54,14,12,
+        8,7748,11,11,7,6,4,
+        9,16151,5,8,46,11,9,
+        10,14160,4,7,15,4,2,
+        11,12033,9,9,2,12,11,
+        12,12380,13,6,1,10,8,
+        13,14101,3,2,36,3,1,
+	14,NA,NA,NA,NA,1,5),nrow=14,ncol=7,byrow=TRUE)
+
+
+pdf("AlnTpod_TpodE240154H2_podE240151H1.pdf",width=11,height=11)
+par(mfrow=c(4,4))
+par(mar=c(4.5,5.5,2.5,1.5))
+for(i in 1:14){
+	#tpo_1<-grep(x=subDfdat[,14],pattern=paste("old_",chtab[i,6],"_",sep="")) 
+	if(chtab[i,6] > 9){
+		tpo_1<-grep(x=subDfdat[,14],pattern=paste("Chr",chtab[i,6],sep="")) 
+	} else{
+		tpo_1<-grep(x=subDfdat[,14],pattern=paste("Chr0",chtab[i,6],sep="")) 
+	}
+	if(chtab[i,7] > 9){
+		tpo_2<-grep(x=subDfdat[,10],pattern=paste("Chr",chtab[i,7],sep="")) 
+	} else{
+		tpo_2<-grep(x=subDfdat[,10],pattern=paste("Chr0",chtab[i,7],sep="")) 
+	}
+	cc<-tpo_1[tpo_1 %in% tpo_2]
+	subd<-subDfdat[cc,]
+	xub<-max(subd[,13]);yub<-max(subd[,17])	
+
+	plot(as.numeric(subd[1,12:13]),as.numeric(subd[1,16:17]),type='n',xlim=c(0,xub),ylim=c(0,yub),cex.lab=1.4,xlab="T. podura E240154H2",ylab="T. podura E240151H1")
+	title(main=paste("Chromosome",chtab[i,1]),cex.main=1.4)
+	N<-dim(subd)[1]
+	for(j in 2:N){
+		if(subd[j,9]=="++"){
+			lines(subd[j,12:13],subd[j,16:17])
+		}
+		else{
+			lines(subd[j,12:13],yub-subd[j,16:17])
+		}
+	}
+}
+dev.off()
+
+############## G x G
+dat_pod1_pod2<-fread("out_syn_TpodE240154H1_TpodE240151H1.psl",header=FALSE)
+dfdat<-as.data.frame(dat_pod1_pod2)
+
+## target = pod1
+## query = pod2
+
+## verify/identify large scaffolds (all should be) 
+xx<-table(dfdat[,14])
+pod1Ch<-names(xx)[xx>500]
+xx<-table(dfdat[,10])
+pod2Ch<-names(xx)[xx>500]
+keep<-(dfdat[,14] %in% pod1Ch) & (dfdat[,10] %in% pod2Ch)
+subDfdat<-dfdat[keep,]## 14 chroms each
+
+tab<-tapply(X=subDfdat[,1],INDEX=list(qg=subDfdat[,10],tg=subDfdat[,14]),sum)
+tpod_2<-as.numeric(gsub(x=unlist(strsplit(x=rownames(tab),split="_"))[seq(2,28,2)],pattern="Chr",replacement=""))
+tpod_1<-as.numeric(gsub(x=unlist(strsplit(x=colnames(tab),split="_"))[seq(2,28,2)],pattern="Chr",replacement=""))
+## sizes approximated below
+
+## normalize  
+ntab<-tab
+ntab[is.na(ntab)]<-0
+for(i in 1:14){
+	ntab[,i]<-ntab[,i]/sum(ntab[,i]) ## relative to podura1
+}
+
+pdf("SynTpod_TpodE240154H1_TpodE240151H1.pdf",width=6,height=6)
+par(mar=c(5,5,1,1))
+image(ntab,axes=FALSE,xlab="T. podura (E240151H1)",ylab="T. podura (E240154H1)",cex.lab=1.4)
+axis(2,at=seq(0,14,length.out=14)/14,tpod_1,las=2)
+axis(1,at=seq(0,14,length.out=14)/14,tpod_2,las=2)
+box()
+dev.off()
+
+## colinearity plots for all homologous chromsomes
+## simplified for podura focus
+## chrom number, gs,gsr1, gsh1, gush1, tpod1, tpod2
+chtab<-matrix(c(1,8483,12,13,22,13,7,
+        2,14640,6,5,23,9,13,
+        3,42935,2,3,16,2,10,
+        4,42912,1,1,64,5,3,
+        5,18722,7,12,5,7,14,
+        6,9928,8,4,11,8,6,
+        7,10660,10,10,54,14,12,
+        8,7748,11,11,7,6,4,
+        9,16151,5,8,46,11,9,
+        10,14160,4,7,15,4,2,
+        11,12033,9,9,2,12,11,
+        12,12380,13,6,1,10,8,
+        13,14101,3,2,36,3,1,
+	14,NA,NA,NA,NA,1,5),nrow=14,ncol=7,byrow=TRUE)
+
+
+pdf("AlnTpod_TpodE240154H1_podE240151H1.pdf",width=11,height=11)
+par(mfrow=c(4,4))
+par(mar=c(4.5,5.5,2.5,1.5))
+for(i in 1:14){
+	#tpo_1<-grep(x=subDfdat[,14],pattern=paste("old_",chtab[i,6],"_",sep="")) 
+	if(chtab[i,6] > 9){
+		tpo_1<-grep(x=subDfdat[,14],pattern=paste("Chr",chtab[i,6],sep="")) 
+	} else{
+		tpo_1<-grep(x=subDfdat[,14],pattern=paste("Chr0",chtab[i,6],sep="")) 
+	}
+	if(chtab[i,7] > 9){
+		tpo_2<-grep(x=subDfdat[,10],pattern=paste("Chr",chtab[i,7],sep="")) 
+	} else{
+		tpo_2<-grep(x=subDfdat[,10],pattern=paste("Chr0",chtab[i,7],sep="")) 
+	}
+	cc<-tpo_1[tpo_1 %in% tpo_2]
+	subd<-subDfdat[cc,]
+	xub<-max(subd[,13]);yub<-max(subd[,17])	
+
+	plot(as.numeric(subd[1,12:13]),as.numeric(subd[1,16:17]),type='n',xlim=c(0,xub),ylim=c(0,yub),cex.lab=1.4,xlab="T. podura E240154H1",ylab="T. podura E240151H1")
+	title(main=paste("Chromosome",chtab[i,1]),cex.main=1.4)
+	N<-dim(subd)[1]
+	for(j in 2:N){
+		if(subd[j,9]=="++"){
+			lines(subd[j,12:13],subd[j,16:17])
+		}
+		else{
+			lines(subd[j,12:13],yub-subd[j,16:17])
+		}
+	}
+}
+dev.off()
+
+############## G x G
+dat_pod1_pod2<-fread("out_syn_TpodE240154H1_TpodE240151H2.psl",header=FALSE)
+dfdat<-as.data.frame(dat_pod1_pod2)
+
+## target = pod1
+## query = pod2
+
+## verify/identify large scaffolds (all should be) 
+xx<-table(dfdat[,14])
+pod1Ch<-names(xx)[xx>500]
+xx<-table(dfdat[,10])
+pod2Ch<-names(xx)[xx>500]
+keep<-(dfdat[,14] %in% pod1Ch) & (dfdat[,10] %in% pod2Ch)
+subDfdat<-dfdat[keep,]## 14 chroms each
+
+tab<-tapply(X=subDfdat[,1],INDEX=list(qg=subDfdat[,10],tg=subDfdat[,14]),sum)
+tpod_2<-as.numeric(gsub(x=unlist(strsplit(x=rownames(tab),split="_"))[seq(2,28,2)],pattern="Chr",replacement=""))
+tpod_1<-as.numeric(gsub(x=unlist(strsplit(x=colnames(tab),split="_"))[seq(2,28,2)],pattern="Chr",replacement=""))
+## sizes approximated below
+
+## normalize  
+ntab<-tab
+ntab[is.na(ntab)]<-0
+for(i in 1:14){
+	ntab[,i]<-ntab[,i]/sum(ntab[,i]) ## relative to podura1
+}
+
+pdf("SynTpod_TpodE240154H1_TpodE240151H2.pdf",width=6,height=6)
+par(mar=c(5,5,1,1))
+image(ntab,axes=FALSE,xlab="T. podura (E240151H2)",ylab="T. podura (E240154H1)",cex.lab=1.4)
+axis(2,at=seq(0,14,length.out=14)/14,tpod_1,las=2)
+axis(1,at=seq(0,14,length.out=14)/14,tpod_2,las=2)
+box()
+dev.off()
+
+## colinearity plots for all homologous chromsomes
+## simplified for podura focus
+## chrom number, gs,gsr1, gsh1, gush1, tpod1, tpod2
+chtab<-matrix(c(1,8483,12,13,22,13,7,
+        2,14640,6,5,23,9,13,
+        3,42935,2,3,16,2,10,
+        4,42912,1,1,64,5,3,
+        5,18722,7,12,5,7,14,
+        6,9928,8,4,11,8,6,
+        7,10660,10,10,54,14,12,
+        8,7748,11,11,7,6,4,
+        9,16151,5,8,46,11,9,
+        10,14160,4,7,15,4,2,
+        11,12033,9,9,2,12,11,
+        12,12380,13,6,1,10,8,
+        13,14101,3,2,36,3,1,
+	14,NA,NA,NA,NA,1,5),nrow=14,ncol=7,byrow=TRUE)
+
+
+pdf("AlnTpod_TpodE240154H1_podE240151H2.pdf",width=11,height=11)
+par(mfrow=c(4,4))
+par(mar=c(4.5,5.5,2.5,1.5))
+for(i in 1:14){
+	#tpo_1<-grep(x=subDfdat[,14],pattern=paste("old_",chtab[i,6],"_",sep="")) 
+	if(chtab[i,6] > 9){
+		tpo_1<-grep(x=subDfdat[,14],pattern=paste("Chr",chtab[i,6],sep="")) 
+	} else{
+		tpo_1<-grep(x=subDfdat[,14],pattern=paste("Chr0",chtab[i,6],sep="")) 
+	}
+	if(chtab[i,7] > 9){
+		tpo_2<-grep(x=subDfdat[,10],pattern=paste("Chr",chtab[i,7],sep="")) 
+	} else{
+		tpo_2<-grep(x=subDfdat[,10],pattern=paste("Chr0",chtab[i,7],sep="")) 
+	}
+	cc<-tpo_1[tpo_1 %in% tpo_2]
+	subd<-subDfdat[cc,]
+	xub<-max(subd[,13]);yub<-max(subd[,17])	
+
+	plot(as.numeric(subd[1,12:13]),as.numeric(subd[1,16:17]),type='n',xlim=c(0,xub),ylim=c(0,yub),cex.lab=1.4,xlab="T. podura E240154H1",ylab="T. podura E240151H1")
+	title(main=paste("Chromosome",chtab[i,1]),cex.main=1.4)
+	N<-dim(subd)[1]
+	for(j in 2:N){
+		if(subd[j,9]=="++"){
+			lines(subd[j,12:13],subd[j,16:17])
+		}
+		else{
+			lines(subd[j,12:13],yub-subd[j,16:17])
+		}
+	}
+}
+dev.off()
+
+############## G x G
+dat_pod1_pod2<-fread("out_syn_TpodE240154H2_TpodE240151H2.psl",header=FALSE)
+dfdat<-as.data.frame(dat_pod1_pod2)
+
+## target = pod1
+## query = pod2
+
+## verify/identify large scaffolds (all should be) 
+xx<-table(dfdat[,14])
+pod1Ch<-names(xx)[xx>500]
+xx<-table(dfdat[,10])
+pod2Ch<-names(xx)[xx>500]
+keep<-(dfdat[,14] %in% pod1Ch) & (dfdat[,10] %in% pod2Ch)
+subDfdat<-dfdat[keep,]## 14 chroms each
+
+tab<-tapply(X=subDfdat[,1],INDEX=list(qg=subDfdat[,10],tg=subDfdat[,14]),sum)
+tpod_2<-as.numeric(gsub(x=unlist(strsplit(x=rownames(tab),split="_"))[seq(2,28,2)],pattern="Chr",replacement=""))
+tpod_1<-as.numeric(gsub(x=unlist(strsplit(x=colnames(tab),split="_"))[seq(2,28,2)],pattern="Chr",replacement=""))
+## sizes approximated below
+
+## normalize  
+ntab<-tab
+ntab[is.na(ntab)]<-0
+for(i in 1:14){
+	ntab[,i]<-ntab[,i]/sum(ntab[,i]) ## relative to podura1
+}
+
+pdf("SynTpod_TpodE240154H2_TpodE240151H2.pdf",width=6,height=6)
+par(mar=c(5,5,1,1))
+image(ntab,axes=FALSE,xlab="T. podura (E240151H2)",ylab="T. podura (E240154H2)",cex.lab=1.4)
+axis(2,at=seq(0,14,length.out=14)/14,tpod_1,las=2)
+axis(1,at=seq(0,14,length.out=14)/14,tpod_2,las=2)
+box()
+dev.off()
+
+## colinearity plots for all homologous chromsomes
+## simplified for podura focus
+## chrom number, gs,gsr1, gsh1, gush1, tpod1, tpod2
+chtab<-matrix(c(1,8483,12,13,22,13,7,
+        2,14640,6,5,23,9,13,
+        3,42935,2,3,16,2,10,
+        4,42912,1,1,64,5,3,
+        5,18722,7,12,5,7,14,
+        6,9928,8,4,11,8,6,
+        7,10660,10,10,54,14,12,
+        8,7748,11,11,7,6,4,
+        9,16151,5,8,46,11,9,
+        10,14160,4,7,15,4,2,
+        11,12033,9,9,2,12,11,
+        12,12380,13,6,1,10,8,
+        13,14101,3,2,36,3,1,
+	14,NA,NA,NA,NA,1,5),nrow=14,ncol=7,byrow=TRUE)
+
+
+pdf("AlnTpod_TpodE240154H2_podE240151H2.pdf",width=11,height=11)
+par(mfrow=c(4,4))
+par(mar=c(4.5,5.5,2.5,1.5))
+for(i in 1:14){
+	#tpo_1<-grep(x=subDfdat[,14],pattern=paste("old_",chtab[i,6],"_",sep="")) 
+	if(chtab[i,6] > 9){
+		tpo_1<-grep(x=subDfdat[,14],pattern=paste("Chr",chtab[i,6],sep="")) 
+	} else{
+		tpo_1<-grep(x=subDfdat[,14],pattern=paste("Chr0",chtab[i,6],sep="")) 
+	}
+	if(chtab[i,7] > 9){
+		tpo_2<-grep(x=subDfdat[,10],pattern=paste("Chr",chtab[i,7],sep="")) 
+	} else{
+		tpo_2<-grep(x=subDfdat[,10],pattern=paste("Chr0",chtab[i,7],sep="")) 
+	}
+	cc<-tpo_1[tpo_1 %in% tpo_2]
+	subd<-subDfdat[cc,]
+	xub<-max(subd[,13]);yub<-max(subd[,17])	
+
+	plot(as.numeric(subd[1,12:13]),as.numeric(subd[1,16:17]),type='n',xlim=c(0,xub),ylim=c(0,yub),cex.lab=1.4,xlab="T. podura E240154H2",ylab="T. podura E240151H2")
+	title(main=paste("Chromosome",chtab[i,1]),cex.main=1.4)
+	N<-dim(subd)[1]
+	for(j in 2:N){
+		if(subd[j,9]=="++"){
+			lines(subd[j,12:13],subd[j,16:17])
+		}
+		else{
+			lines(subd[j,12:13],yub-subd[j,16:17])
+		}
+	}
+}
+dev.off()
+
+############## G x G-self
+dat_pod1_pod2<-fread("out_syn_TpodE240151H1_TpodE240151H2.psl",header=FALSE)
+dfdat<-as.data.frame(dat_pod1_pod2)
+
+## target = pod1
+## query = pod2
+
+## verify/identify large scaffolds (all should be) 
+xx<-table(dfdat[,14])
+pod1Ch<-names(xx)[xx>400]
+xx<-table(dfdat[,10])
+pod2Ch<-names(xx)[xx>400]
+keep<-(dfdat[,14] %in% pod1Ch) & (dfdat[,10] %in% pod2Ch)
+subDfdat<-dfdat[keep,]## 14 chroms each
+
+tab<-tapply(X=subDfdat[,1],INDEX=list(qg=subDfdat[,10],tg=subDfdat[,14]),sum)
+tpod_2<-as.numeric(gsub(x=unlist(strsplit(x=rownames(tab),split="_"))[seq(2,28,2)],pattern="Chr",replacement=""))
+tpod_1<-as.numeric(gsub(x=unlist(strsplit(x=colnames(tab),split="_"))[seq(2,28,2)],pattern="Chr",replacement=""))
+## sizes approximated below
+
+## normalize  
+ntab<-tab
+ntab[is.na(ntab)]<-0
+for(i in 1:14){
+	ntab[,i]<-ntab[,i]/sum(ntab[,i]) ## relative to podura1
+}
+
+pdf("SynTpod_TpodE240151H1_TpodE240151H2.pdf",width=6,height=6)
+par(mar=c(5,5,1,1))
+image(ntab,axes=FALSE,xlab="T. podura (E240151H2)",ylab="T. podura (E240154H2)",cex.lab=1.4)
+axis(2,at=seq(0,14,length.out=14)/14,tpod_1,las=2)
+axis(1,at=seq(0,14,length.out=14)/14,tpod_2,las=2)
+box()
+dev.off()
+
+## colinearity plots for all homologous chromsomes
+## simplified for podura focus
+## chrom number, gs,gsr1, gsh1, gush1, tpod1, tpod2
+chtab<-matrix(c(1,8483,12,13,22,13,7,
+        2,14640,6,5,23,9,13,
+        3,42935,2,3,16,2,10,
+        4,42912,1,1,64,5,3,
+        5,18722,7,12,5,7,14,
+        6,9928,8,4,11,8,6,
+        7,10660,10,10,54,14,12,
+        8,7748,11,11,7,6,4,
+        9,16151,5,8,46,11,9,
+        10,14160,4,7,15,4,2,
+        11,12033,9,9,2,12,11,
+        12,12380,13,6,1,10,8,
+        13,14101,3,2,36,3,1,
+	14,NA,NA,NA,NA,1,5),nrow=14,ncol=7,byrow=TRUE)
+
+
+pdf("AlnTpod_TpodE240151H1_podE240151H2.pdf",width=11,height=11)
+par(mfrow=c(4,4))
+par(mar=c(4.5,5.5,2.5,1.5))
+for(i in 1:14){
+	#tpo_1<-grep(x=subDfdat[,14],pattern=paste("old_",chtab[i,6],"_",sep="")) 
+	if(chtab[i,7] > 9){
+		tpo_1<-grep(x=subDfdat[,14],pattern=paste("Chr",chtab[i,7],sep="")) 
+	} else{
+		tpo_1<-grep(x=subDfdat[,14],pattern=paste("Chr0",chtab[i,7],sep="")) 
+	}
+	if(chtab[i,7] > 9){
+		tpo_2<-grep(x=subDfdat[,10],pattern=paste("Chr",chtab[i,7],sep="")) 
+	} else{
+		tpo_2<-grep(x=subDfdat[,10],pattern=paste("Chr0",chtab[i,7],sep="")) 
+	}
+	cc<-tpo_1[tpo_1 %in% tpo_2]
+	subd<-subDfdat[cc,]
+	xub<-max(subd[,13]);yub<-max(subd[,17])	
+
+	plot(as.numeric(subd[1,12:13]),as.numeric(subd[1,16:17]),type='n',xlim=c(0,xub),ylim=c(0,yub),cex.lab=1.4,xlab="T. podura E240151H1",ylab="T. podura E240151H2")
+	title(main=paste("Chromosome",chtab[i,1]),cex.main=1.4)
+	N<-dim(subd)[1]
+	for(j in 2:N){
+		if(subd[j,9]=="++"){
+			lines(subd[j,12:13],subd[j,16:17])
+		}
+		else{
+			lines(subd[j,12:13],yub-subd[j,16:17])
+		}
+	}
+}
+dev.off()
