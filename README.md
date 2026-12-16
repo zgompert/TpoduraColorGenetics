@@ -88,5 +88,4 @@ I then created synteny heatmaps and dot plots in R, see [SynPlotsPodura.R](SynPl
 Next steps are:
 
 1. GWA with existing GBS data, some combination of BSC, BMTC and IVC.
-2. Sequence one moe green genome from low on the mountain.
-3. Sequence four additional genomes from higher up on the mountain, including intermediate (yellow) and red morphs.
+2. Sequence four additional genomes from higher up on the mountain, including intermediate (yellow) and red morphs.
