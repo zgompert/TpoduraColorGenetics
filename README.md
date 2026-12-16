@@ -1,3 +1,9 @@
+[AlnTpod_TpodE240151H1_podE240151H2.pdf](https://github.com/user-attachments/files/36471812/AlnTpod_TpodE240151H1_podE240151H2.pdf)
+[AlnTpod_TpodE240154H1_podE240151H1.pdf](https://github.com/user-attachments/files/36471811/AlnTpod_TpodE240154H1_podE240151H1.pdf)
+[AlnTpod_TpodE240154H1_podE240151H2.pdf](https://github.com/user-attachments/files/36471810/AlnTpod_TpodE240154H1_podE240151H2.pdf)
+[AlnTpod_TpodE240154H2_podE240151H1.pdf](https://github.com/user-attachments/files/36471809/AlnTpod_TpodE240154H2_podE240151H1.pdf)
+[AlnTpod_TpodE240154H2_podE240151H2.pdf](https://github.com/user-attachments/files/36471808/AlnTpod_TpodE240154H2_podE240151H2.pdf)
+[AlnTpod_TpodH1_TpodE240154H1.pdf](https://github.com/user-attachments/files/36471802/AlnTpod_TpodH1_TpodE240154H1.pdf)
 # TpoduraColorGenetics
 Research on the genetic basis of color in *T. podura* based on comparative genomics, GWA mapping and population genomic analyses
 
