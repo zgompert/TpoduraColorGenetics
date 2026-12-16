@@ -1,9 +1,3 @@
-[AlnTpod_TpodE240151H1_podE240151H2.pdf](https://github.com/user-attachments/files/36471812/AlnTpod_TpodE240151H1_podE240151H2.pdf)
-[AlnTpod_TpodE240154H1_podE240151H1.pdf](https://github.com/user-attachments/files/36471811/AlnTpod_TpodE240154H1_podE240151H1.pdf)
-[AlnTpod_TpodE240154H1_podE240151H2.pdf](https://github.com/user-attachments/files/36471810/AlnTpod_TpodE240154H1_podE240151H2.pdf)
-[AlnTpod_TpodE240154H2_podE240151H1.pdf](https://github.com/user-attachments/files/36471809/AlnTpod_TpodE240154H2_podE240151H1.pdf)
-[AlnTpod_TpodE240154H2_podE240151H2.pdf](https://github.com/user-attachments/files/36471808/AlnTpod_TpodE240154H2_podE240151H2.pdf)
-[AlnTpod_TpodH1_TpodE240154H1.pdf](https://github.com/user-attachments/files/36471802/AlnTpod_TpodH1_TpodE240154H1.pdf)
 # TpoduraColorGenetics
 Research on the genetic basis of color in *T. podura* based on comparative genomics, GWA mapping and population genomic analyses
 
@@ -82,6 +76,12 @@ I then created synteny heatmaps and dot plots in R, see [SynPlotsPodura.R](SynPl
 [AlnTpod_TpodE240154H1_podE240154H2.pdf](https://github.com/user-attachments/files/32255223/AlnTpod_TpodE240154H1_podE240154H2.pdf)
 [AlnTpod_TpodE240140H1_podE240140H2.pdf](https://github.com/user-attachments/files/32255222/AlnTpod_TpodE240140H1_podE240140H2.pdf)
 [AlnTpod_TpodE240140H1_podE240154H1.pdf](https://github.com/user-attachments/files/32255220/AlnTpod_TpodE240140H1_podE240154H1.pdf)
+[AlnTpod_TpodE240151H1_podE240151H2.pdf](https://github.com/user-attachments/files/36471812/AlnTpod_TpodE240151H1_podE240151H2.pdf)
+[AlnTpod_TpodE240154H1_podE240151H1.pdf](https://github.com/user-attachments/files/36471811/AlnTpod_TpodE240154H1_podE240151H1.pdf)
+[AlnTpod_TpodE240154H1_podE240151H2.pdf](https://github.com/user-attachments/files/36471810/AlnTpod_TpodE240154H1_podE240151H2.pdf)
+[AlnTpod_TpodE240154H2_podE240151H1.pdf](https://github.com/user-attachments/files/36471809/AlnTpod_TpodE240154H2_podE240151H1.pdf)
+[AlnTpod_TpodE240154H2_podE240151H2.pdf](https://github.com/user-attachments/files/36471808/AlnTpod_TpodE240154H2_podE240151H2.pdf)
+[AlnTpod_TpodH1_TpodE240154H1.pdf](https://github.com/user-attachments/files/36471802/AlnTpod_TpodH1_TpodE240154H1.pdf)
 
 
 
