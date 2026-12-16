@@ -15,8 +15,8 @@ We currenlty have three (x2) phased *T. podura* genomes, with more in the works.
 | 24_0140 h2 | DZR A | Melanic | Y | |
 | 24_0154 h1 | BMT C | Green | Y | |
 | 24_0154 h2 | BMT C | Green | Y | |
-| 24_0151 h1 | BMT C | Green | pending | |
-| 24_0151 h2 | BMT C | Green | pending | |
+| 24_0151 h1 | BMT C | Green | Y | |
+| 24_0151 h2 | BMT C | Green | Y | |
 
 My first step with each genome is to split the fasta into files per haplotype and then to run repeat masking. This is done with `repeatmasker` (version 4.0.7); here is an example with 24_0140 and 24_0154 (see `RunRMPodura26a.sh` in `/uufs/chpc.utah.edu/common/home/gompert-group4/data/timema/hic_genomes/repeat_mask`:
 
@@ -66,7 +66,7 @@ See also [forkCactusPodura.sh](forkCactusPodura.sh) and [forkCactusPodura2.sh](f
 
 I moved the output from the comparative alignments (along with copies of scripts) to `/uufs/chpc.utah.edu/common/home/gompert-group4/projects/tpodura_color_genomics/comp_aligns`.
 
-I then created synteny heatmaps and dot plots in R, see [SynPlotsPodura.R](SynPlotsPodura.R) (this includes some earlier comparisons with *T. cristinae*). My take thus far is that only h1 from 24_0154 is a ``green" allele, as it harbors a large deletion on chromosome 8 relative to the rest. But we will see if this holds with more data. Here are the dot plots I have so far: [AlnTpod_TpodH1_TpodE240140H1.pdf](https://github.com/user-attachments/files/32255231/AlnTpod_TpodH1_TpodE240140H1.pdf)
+I then created synteny heatmaps and dot plots in R, see [SynPlotsPodura.R](SynPlotsPodura.R) (this includes some earlier comparisons with *T. cristinae*). My take thus far is that h1 from 24_0154 and h1 from 24_0151 represent the ``green" allele, as these harbor a large deletion on chromosome 8 relative to the rest. We will want to see if this holds with more data (it would be nice to have a green homozygote). One funny thing, when the two green alleles are aligned to each other, there is a gap in the chromosome 8 alignment (a missing chunk of similar size in each, maybe a highly divergent region). This needs more attention. Here are the dot plots I have so far: [AlnTpod_TpodH1_TpodE240140H1.pdf](https://github.com/user-attachments/files/32255231/AlnTpod_TpodH1_TpodE240140H1.pdf)
 [AlnTpod_TpodH1_TpodE240154H1.pdf](https://github.com/user-attachments/files/32255230/AlnTpod_TpodH1_TpodE240154H1.pdf)
 [AlnTpod_TpodH1_TpodE240140H2.pdf](https://github.com/user-attachments/files/32255228/AlnTpod_TpodH1_TpodE240140H2.pdf)
 [AlnTpod_TpodH1_TpodE240154H2.pdf](https://github.com/user-attachments/files/32255227/AlnTpod_TpodH1_TpodE240154H2.pdf)
@@ -76,6 +76,7 @@ I then created synteny heatmaps and dot plots in R, see [SynPlotsPodura.R](SynPl
 [AlnTpod_TpodE240154H1_podE240154H2.pdf](https://github.com/user-attachments/files/32255223/AlnTpod_TpodE240154H1_podE240154H2.pdf)
 [AlnTpod_TpodE240140H1_podE240140H2.pdf](https://github.com/user-attachments/files/32255222/AlnTpod_TpodE240140H1_podE240140H2.pdf)
 [AlnTpod_TpodE240140H1_podE240154H1.pdf](https://github.com/user-attachments/files/32255220/AlnTpod_TpodE240140H1_podE240154H1.pdf)
+
 
 
 Next steps are:
