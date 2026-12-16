@@ -67,20 +67,20 @@ See also [forkCactusPodura.sh](forkCactusPodura.sh) and [forkCactusPodura2.sh](f
 I moved the output from the comparative alignments (along with copies of scripts) to `/uufs/chpc.utah.edu/common/home/gompert-group4/projects/tpodura_color_genomics/comp_aligns`.
 
 I then created synteny heatmaps and dot plots in R, see [SynPlotsPodura.R](SynPlotsPodura.R) (this includes some earlier comparisons with *T. cristinae*). My take thus far is that h1 from 24_0154 and h1 from 24_0151 represent the ``green" allele, as these harbor a large deletion on chromosome 8 relative to the rest. We will want to see if this holds with more data (it would be nice to have a green homozygote). One funny thing, when the two green alleles are aligned to each other, there is a gap in the chromosome 8 alignment (a missing chunk of similar size in each, maybe a highly divergent region). This needs more attention. Here are the dot plots I have so far: [AlnTpod_TpodH1_TpodE240140H1.pdf](https://github.com/user-attachments/files/32255231/AlnTpod_TpodH1_TpodE240140H1.pdf)
-[AlnTpod_TpodH1_TpodE240154H1.pdf](https://github.com/user-attachments/files/32255230/AlnTpod_TpodH1_TpodE240154H1.pdf)
-[AlnTpod_TpodH1_TpodE240140H2.pdf](https://github.com/user-attachments/files/32255228/AlnTpod_TpodH1_TpodE240140H2.pdf)
-[AlnTpod_TpodH1_TpodE240154H2.pdf](https://github.com/user-attachments/files/32255227/AlnTpod_TpodH1_TpodE240154H2.pdf)
-[AlnTpod_TpodE240140H1_podE240154H2.pdf](https://github.com/user-attachments/files/32255226/AlnTpod_TpodE240140H1_podE240154H2.pdf)
-[AlnTpod_TpodE240140H2_podE240154H1.pdf](https://github.com/user-attachments/files/32255225/AlnTpod_TpodE240140H2_podE240154H1.pdf)
-[AlnTpod_TpodE240140H2_podE240154H2.pdf](https://github.com/user-attachments/files/32255224/AlnTpod_TpodE240140H2_podE240154H2.pdf)
-[AlnTpod_TpodE240154H1_podE240154H2.pdf](https://github.com/user-attachments/files/32255223/AlnTpod_TpodE240154H1_podE240154H2.pdf)
-[AlnTpod_TpodE240140H1_podE240140H2.pdf](https://github.com/user-attachments/files/32255222/AlnTpod_TpodE240140H1_podE240140H2.pdf)
-[AlnTpod_TpodE240140H1_podE240154H1.pdf](https://github.com/user-attachments/files/32255220/AlnTpod_TpodE240140H1_podE240154H1.pdf)
-[AlnTpod_TpodE240151H1_podE240151H2.pdf](https://github.com/user-attachments/files/36471812/AlnTpod_TpodE240151H1_podE240151H2.pdf)
-[AlnTpod_TpodE240154H1_podE240151H1.pdf](https://github.com/user-attachments/files/36471811/AlnTpod_TpodE240154H1_podE240151H1.pdf)
-[AlnTpod_TpodE240154H1_podE240151H2.pdf](https://github.com/user-attachments/files/36471810/AlnTpod_TpodE240154H1_podE240151H2.pdf)
-[AlnTpod_TpodE240154H2_podE240151H1.pdf](https://github.com/user-attachments/files/36471809/AlnTpod_TpodE240154H2_podE240151H1.pdf)
-[AlnTpod_TpodE240154H2_podE240151H2.pdf](https://github.com/user-attachments/files/36471808/AlnTpod_TpodE240154H2_podE240151H2.pdf)
+[AlnTpod_TpodH1_TpodE240154H1.pdf](https://github.com/user-attachments/files/32255230/AlnTpod_TpodH1_TpodE240154H1.pdf), 
+[AlnTpod_TpodH1_TpodE240140H2.pdf](https://github.com/user-attachments/files/32255228/AlnTpod_TpodH1_TpodE240140H2.pdf), 
+[AlnTpod_TpodH1_TpodE240154H2.pdf](https://github.com/user-attachments/files/32255227/AlnTpod_TpodH1_TpodE240154H2.pdf), 
+[AlnTpod_TpodE240140H1_podE240154H2.pdf](https://github.com/user-attachments/files/32255226/AlnTpod_TpodE240140H1_podE240154H2.pdf), 
+[AlnTpod_TpodE240140H2_podE240154H1.pdf](https://github.com/user-attachments/files/32255225/AlnTpod_TpodE240140H2_podE240154H1.pdf), 
+[AlnTpod_TpodE240140H2_podE240154H2.pdf](https://github.com/user-attachments/files/32255224/AlnTpod_TpodE240140H2_podE240154H2.pdf), 
+[AlnTpod_TpodE240154H1_podE240154H2.pdf](https://github.com/user-attachments/files/32255223/AlnTpod_TpodE240154H1_podE240154H2.pdf), 
+[AlnTpod_TpodE240140H1_podE240140H2.pdf](https://github.com/user-attachments/files/32255222/AlnTpod_TpodE240140H1_podE240140H2.pdf), 
+[AlnTpod_TpodE240140H1_podE240154H1.pdf](https://github.com/user-attachments/files/32255220/AlnTpod_TpodE240140H1_podE240154H1.pdf), 
+[AlnTpod_TpodE240151H1_podE240151H2.pdf](https://github.com/user-attachments/files/36471812/AlnTpod_TpodE240151H1_podE240151H2.pdf), 
+[AlnTpod_TpodE240154H1_podE240151H1.pdf](https://github.com/user-attachments/files/36471811/AlnTpod_TpodE240154H1_podE240151H1.pdf), 
+[AlnTpod_TpodE240154H1_podE240151H2.pdf](https://github.com/user-attachments/files/36471810/AlnTpod_TpodE240154H1_podE240151H2.pdf), 
+[AlnTpod_TpodE240154H2_podE240151H1.pdf](https://github.com/user-attachments/files/36471809/AlnTpod_TpodE240154H2_podE240151H1.pdf), 
+[AlnTpod_TpodE240154H2_podE240151H2.pdf](https://github.com/user-attachments/files/36471808/AlnTpod_TpodE240154H2_podE240151H2.pdf), 
 [AlnTpod_TpodH1_TpodE240154H1.pdf](https://github.com/user-attachments/files/36471802/AlnTpod_TpodH1_TpodE240154H1.pdf)
 
 
