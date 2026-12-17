@@ -83,7 +83,7 @@ I then created synteny heatmaps and dot plots in R, see [SynPlotsPodura.R](SynPl
 [AlnTpod_TpodE240154H2_podE240151H2.pdf](https://github.com/user-attachments/files/36471808/AlnTpod_TpodE240154H2_podE240151H2.pdf), 
 [AlnTpod_TpodH1_TpodE240154H1.pdf](https://github.com/user-attachments/files/36471802/AlnTpod_TpodH1_TpodE240154H1.pdf)
 
-
+I have moved the results to: `/uufs/chpc.utah.edu/common/home/gompert-group4/projects/tpodura_color_genomics/comp_aligns`
 
 Next steps are:
 
